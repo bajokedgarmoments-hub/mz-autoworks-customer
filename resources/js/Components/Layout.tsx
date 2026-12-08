@@ -1,5 +1,5 @@
-import { Link, router, usePage } from '@inertiajs/react';
-import { ArrowLeft, Bell, CarFront, Home, Images, Info, Moon, Phone, Settings, Sun, Wrench } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { Bell, CarFront, Home, Images, Info, Moon, Phone, Settings, Sun, Wrench } from 'lucide-react';
 import { ReactNode, useEffect, useState } from 'react';
 import { getNotify, getTheme, setTheme, useBusiness, useFlash, useUnread } from '../auth';
 import { playSuccess, useLiveAlerts } from '../sound';
@@ -9,15 +9,6 @@ export function Logo({ size = 56, className = '' }: { size?: number; className?:
         <span className={`logo-box ${className}`} style={{ width: size, height: size }}>
             <img src="/images/logo.jpg" alt="MZ Autoworks" />
         </span>
-    );
-}
-
-export function BackButton() {
-    const goBack = () => (window.history.length > 1 ? window.history.back() : router.visit('/home'));
-    return (
-        <button className="icon-btn" aria-label="Back" onClick={goBack}>
-            <ArrowLeft size={18} />
-        </button>
     );
 }
 
@@ -88,7 +79,6 @@ const links = [
 
 export function PublicLayout({
     children,
-    back = true,
     showFlash = true,
 }: {
     children: ReactNode;
@@ -108,14 +98,11 @@ export function PublicLayout({
         if (flash) playSuccess();
     }, [flashObject]);
 
-    const showBack = back && path !== '/home';
-
     return (
         <div className="page has-nav">
             <header className="topbar">
                 <div className="topbar-in">
                     <div className="top-left">
-                        {showBack && <BackButton />}
                         <Link href="/home" className="brand">
                             <Logo size={56} />
                         </Link>
@@ -166,7 +153,6 @@ export function AuthLayout({
     eyebrow,
     title,
     subtitle,
-    showBack = false,
     children,
 }: {
     eyebrow: string;
@@ -180,7 +166,6 @@ export function AuthLayout({
             <header className="topbar">
                 <div className="auth-top">
                     <div className="top-left">
-                        {showBack && <BackButton />}
                         <Link href="/" className="brand">
                             <Logo size={56} />
                         </Link>
